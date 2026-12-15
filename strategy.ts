@@ -95,13 +95,11 @@ function spotPrice(state: BotState, mint: string): number {
   return Number(curve.virtual_quote_reserves) / Number(curve.virtual_token_reserves);
 }
 
-// Read the recent window of one coin and decide whether it is bursting.
-// Returns the net inflow (for ranking candidates) or null when any leg of
-// the burst test fails. Each leg kills a known failure mode: few buyers =
-// one whale painting the tape; weak inflow = noise; price already off the
-// high = the move is over; decelerating inflow = late entry; one dominant
-// buyer = exit liquidity for that buyer; thin/huge reserve = untradeable
-// or already graduated in spirit.
+// Read the recent window of one coin and decide whether a crowd is
+// forming. Returns breadth-weighted net inflow (for ranking) or null
+// when any leg fails: few buyers = one whale painting the tape; weak
+// inflow = noise; price off the high = move over; decelerating inflow
+// = late entry; dominant buyer or heavy sell share = exit liquidity.
 function crowdStrength(log: CoinLog, nowSlot: number, k: Knobs): number | null {
   if (log.complete) return null;
   if (log.creatorLaunchSol >= k.creatorLaunchBuySol) return null;
