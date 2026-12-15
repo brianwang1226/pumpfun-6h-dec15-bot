@@ -1,5 +1,6 @@
-// Entrypoint: wire the breadth-recovery strategy into the replay shim.
+// Entrypoint for the Dec 15 crowd-following paper bot.
+// The kit shim speaks the replay protocol; strategy.ts makes decisions.
 import { runBot } from "./vendor/makefun-bot.ts";
-import { createBot, DEFAULT_KNOBS } from "./strategy.ts";
+import { createBot } from "./strategy.ts";
 
-await runBot(createBot(DEFAULT_KNOBS));
+await runBot(createBot());
